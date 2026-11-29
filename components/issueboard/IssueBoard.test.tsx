@@ -6,8 +6,6 @@ import userEvent from "@testing-library/user-event";
 import IssueBoard from "./IssueBoard";
 
 
-
-
 const openCard: Turbine = {
   id: "test-1",
   title: "WT-100",
@@ -19,8 +17,6 @@ const openCard: Turbine = {
   createdAt: "2026-10-01T10:00:00.000Z",
   updatedAt: "2026-10-01T10:00:00.000Z",
 };
-
-
 
 
 test("shows a saved card", () => {
@@ -54,7 +50,7 @@ test("Displays cards that match search query while retaining card count displaye
   saveCards([openCard, resolvedCard]);
   render(<IssueBoard/>);
   const user = userEvent.setup();
-  const searchbox = screen.getByRole("searchbox");
+  const searchbox = screen.getByRole("searchbox", {name: "Search:"});
   await user.type(searchbox, "WT-100")
   
  expect(screen.getByRole("heading", {name: openCard.title})).toBeInTheDocument();
