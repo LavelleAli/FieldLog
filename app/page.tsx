@@ -1,11 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
 
-const IssueBoard = dynamic(
-  () => import("@/components/issueboard/IssueBoard"),
-  { ssr: false }
-);
+const IssueBoard = dynamic(() => import("@/components/issueboard/IssueBoard"), {
+  ssr: false,
+});
 
 export default function Page() {
-  return <IssueBoard />;
+  return <main><IssueBoard /></main>;
 }
