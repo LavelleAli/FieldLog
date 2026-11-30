@@ -64,13 +64,13 @@ export const CreateCard = ({
             className="absolute top-4 right-5 w-4 h-4 cursor-pointer rounded-full bg-red-500 hover:shadow-[0_0_10px] hover:shadow-red-500 transition-all duration-300"
             onClick={closeDialog}
           >
-            
           </button>
 
-          <div className="flex justify-center items-center mb-4">
-            <h1 id="create-card-heading" className="text-2xl mb-2 font-bold">
+          <div className="flex flex-col justify-center items-center mb-6">
+            <h1 id="create-card-heading" className="text-2xl  font-bold">
               Create Card
             </h1>
+            <div className="mx-auto border-b w-18"></div>
           </div>
 
           <div className="flex flex-col items-start gap-12">
@@ -79,13 +79,14 @@ export const CreateCard = ({
                 <div className="flex gap-2">
                   Title:
                   <input
+                    className="border-b text-center outline-none"
                     type="text"
                     id="title"
                     name="title"
                     placeholder="Example: WT-000"
                     required
+                    aria-describedby="titleAlert"
                     aria-invalid={inputInvalid === "title"}
-                    className="border-b text-center outline-none"
                     onChange={() => setInputInvalid("")}
                   />
                 </div>
@@ -93,8 +94,12 @@ export const CreateCard = ({
 
               {inputInvalid === "title" && (
                 <FadeIn>
-                  <p className="fade ml-2 text-sm font-semibold text-red-400 ">
-                    Enter a turbine number; Example: WT-037
+                  <p 
+                    className="fade ml-2 text-sm font-semibold text-red-400 "
+                    id="titleAlert"
+                    role="alert"
+                    >
+                    Enter a turbine number, Example: WT-037
                   </p>
                 </FadeIn>
               )}
@@ -112,6 +117,7 @@ export const CreateCard = ({
                     placeholder="Enter issue summary"
                     maxLength={30}
                     required
+                    aria-describedby="equipmentAlert"
                     aria-invalid={inputInvalid === "equipment"}
                     onChange={() => setInputInvalid("")}
                   />
@@ -119,8 +125,12 @@ export const CreateCard = ({
               </label>
               {inputInvalid === "equipment" && (
                 <FadeIn>
-                  <p className="fade ml-2 text-sm font-semibold text-red-400 ">
-                    Enter brief issue detail; Example: Loose bolts on blade 3
+                  <p 
+                    className="fade ml-2 text-sm font-semibold text-red-400 "
+                    id="equipmentAlert"
+                    role="alert"
+                    >
+                    Enter brief issue detail, Example: Loose bolts on blade 3
                   </p>
                 </FadeIn>
               )}
@@ -135,6 +145,7 @@ export const CreateCard = ({
                       id="priority"
                       name="priority"
                       required
+                      aria-describedby="priorityAlert"
                       aria-invalid={inputInvalid === "priority"}
                       defaultValue=""
                       className="border-b text-center outline-none"
@@ -149,7 +160,11 @@ export const CreateCard = ({
                 </label>
                 {inputInvalid === "priority" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 ">
+                    <p 
+                    className="fade mt-2 text-sm font-semibold text-red-400 "
+                    id="priorityAlert"
+                    role="alert"
+                    >
                       Please select a priority
                     </p>
                   </FadeIn>
@@ -164,6 +179,7 @@ export const CreateCard = ({
                       id="type"
                       name="type"
                       required
+                      aria-describedby="typeAlert"
                       aria-invalid={inputInvalid === "type"}
                       defaultValue=""
                       className="border-b text-center outline-none"
@@ -178,7 +194,11 @@ export const CreateCard = ({
                 </label>
                 {inputInvalid === "type" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 ">
+                    <p 
+                    className="fade mt-2 text-sm font-semibold text-red-400 "
+                    id="typeAlert"
+                    role="alert"
+                    >
                       Please select a type
                     </p>
                   </FadeIn>
@@ -193,6 +213,7 @@ export const CreateCard = ({
                       id="status"
                       name="status"
                       required
+                      aria-describedby="statusAlert"
                       aria-invalid={inputInvalid === "status"}
                       defaultValue=""
                       className="border-b text-center outline-none"
@@ -207,7 +228,11 @@ export const CreateCard = ({
                 </label>
                 {inputInvalid === "status" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 ">
+                    <p 
+                    className="fade mt-2 text-sm font-semibold text-red-400 "
+                    id="statusAlert"
+                    role="alert"
+                    >
                       Please select a status
                     </p>
                   </FadeIn>
@@ -234,6 +259,7 @@ export const CreateCard = ({
           <div className="flex justify-center">
             <button
               type="submit"
+              aria-label="Submit"
               className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500"
             >
               Submit
