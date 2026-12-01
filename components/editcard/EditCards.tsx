@@ -56,23 +56,24 @@ const EditCards = ({
       ref={dialogRef}
         onClose={onClose}
       aria-labelledby="edit-card-heading"
-      className="m-auto bg-fairwindblue/90 text-foreground rounded-xl p-6 border border-accent shadow-[0_0_8px] shadow-accent backdrop:bg-black/50"
+      className="m-auto bg-fairwindblue/90 text-foreground rounded-xl p-6 border border-accent shadow-[0_0_4px] shadow-accent backdrop:bg-black/50"
     >
       <div className="flex flex-col items-center">
         <form onSubmit={editFormModal} noValidate>
           <button
             type="button"
             aria-label="Close"
-            className="absolute top-4 right-5 cursor-pointer hover:scale-150 transition-all duration-500"
+            className="absolute top-4 right-5 w-4 h-4 bg-red-500 rounded-full cursor-pointer hover:shadow-[0_0_10px] hover:shadow-red-500 transition-all duration-500"
             onClick={closeDialog}
           >
-            X
+            
           </button>
 
-          <div className="flex justify-center items-center mb-4">
-            <h1 id="edit-card-heading" className="text-2xl mb-2 font-bold">
+          <div className="flex flex-col justify-center items-center mb-6">
+            <h1 id="edit-card-heading" className="text-2xl  font-bold">
               Edit Card
             </h1>
+            <span className="border-b w-16 "></span>
           </div>
 
           <div className="flex flex-col items-start gap-12">
@@ -87,6 +88,7 @@ const EditCards = ({
                     placeholder="Example: WT-000"
                     required
                     defaultValue={cardEdit.title}
+                    aria-describedby="titleError"
                     aria-invalid={inputInvalid === "title"}
                     className="border-b text-center outline-none"
                     onChange={() => setInputInvalid("")}
@@ -96,8 +98,12 @@ const EditCards = ({
 
               {inputInvalid === "title" && (
                 <FadeIn>
-                  <p className="fade ml-2 text-sm font-semibold text-red-400 ">
-                    Enter a turbine number; Example: WT-037
+                  <p 
+                  className="fade ml-2 text-sm font-semibold text-red-400 "
+                  id="titleError"
+                  role="alert"
+                  >
+                    Enter a turbine number, Example: WT-037
                   </p>
                 </FadeIn>
               )}
@@ -116,6 +122,7 @@ const EditCards = ({
                     maxLength={30}
                     required
                     defaultValue={cardEdit.equipment}
+                    aria-describedby="equipmentError"
                     aria-invalid={inputInvalid === "equipment"}
                     onChange={() => setInputInvalid("")}
                   />
@@ -123,8 +130,11 @@ const EditCards = ({
               </label>
               {inputInvalid === "equipment" && (
                 <FadeIn>
-                  <p className="fade ml-2 text-sm font-semibold text-red-400 ">
-                    Enter brief issue detail; Example: Loose bolts on blade 3
+                  <p className="fade ml-2 text-sm font-semibold text-red-400 "
+                  id="equipmentError"
+                  role="alert"
+                  >
+                    Enter brief issue detail, Example: Loose bolts on blade 3
                   </p>
                 </FadeIn>
               )}
@@ -140,6 +150,7 @@ const EditCards = ({
                       name="priority"
                       required
                       defaultValue={cardEdit.priority}
+                      aria-describedby="priorityError"
                       aria-invalid={inputInvalid === "priority"}
                       className="border-b text-center outline-none"
                       onChange={() => setInputInvalid("")}
@@ -153,7 +164,10 @@ const EditCards = ({
                 </label>
                 {inputInvalid === "priority" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 ">
+                    <p className="fade mt-2 text-sm font-semibold text-red-400 "
+                    id="priorityError"
+                    role="alert"
+                    >
                       Please select a priority
                     </p>
                   </FadeIn>
@@ -168,6 +182,7 @@ const EditCards = ({
                       id="type"
                       name="type"
                       required
+                      aria-describedby="typeError"
                       aria-invalid={inputInvalid === "type"}
                       defaultValue={cardEdit.type}
                       className="border-b text-center outline-none"
@@ -182,7 +197,10 @@ const EditCards = ({
                 </label>
                 {inputInvalid === "type" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 ">
+                    <p className="fade mt-2 text-sm font-semibold text-red-400 "
+                    id="typeError"
+                    role="alert"
+                    >
                       Please select a type
                     </p>
                   </FadeIn>
@@ -197,6 +215,7 @@ const EditCards = ({
                       id="status"
                       name="status"
                       required
+                      aria-describedby="statusError"
                       aria-invalid={inputInvalid === "status"}
                       defaultValue={cardEdit.status}
                       className="border-b text-center outline-none"
@@ -211,7 +230,10 @@ const EditCards = ({
                 </label>
                 {inputInvalid === "status" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 ">
+                    <p className="fade mt-2 text-sm font-semibold text-red-400 "
+                    id="statusError"
+                    role="alert"
+                    >
                       Please select a status
                     </p>
                   </FadeIn>

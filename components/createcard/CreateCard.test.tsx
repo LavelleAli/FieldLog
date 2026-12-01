@@ -42,24 +42,25 @@ test("Creates a new card and adds it to the dashboard counts", async () => {
 
   // Assert: the new card shows, the old one is still there, and Open counts both
   expect(screen.getByRole("heading", { name: "WT-300" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: openCard.title })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: openCard.title }),
+  ).toBeInTheDocument();
   expect(screen.getByText("Open: 2")).toBeInTheDocument();
 });
 
-
 test("Renders error when user clicks submit with empty form fields", async () => {
   // Arrange:
-  saveCards( [openCard] );
-  render( <IssueBoard/> );
+  saveCards([openCard]);
+  render(<IssueBoard />);
   const user = userEvent.setup();
-  await user.click(screen.getByRole("button", {name: "Add Card+"}));
   
   // Act:
-  await user.click(screen.getByRole("button", {name: "Submit"}));
-
- 
+  await user.click(screen.getByRole("button", { name: "Add Card+" }));
+  await user.click(screen.getByRole("button", { name: "Submit" }));
 
   // Assert:
   expect(screen.getByRole("alert")).toBeInTheDocument();
-  expect(screen.getByLabelText("Title:")).toHaveAccessibleDescription("Enter a turbine number, Example: WT-037");
+  expect(screen.getByLabelText("Title:")).toHaveAccessibleDescription(
+    "Enter a turbine number, Example: WT-037",
+  );
 });
