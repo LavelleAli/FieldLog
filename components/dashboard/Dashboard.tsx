@@ -4,7 +4,6 @@ import AddCardModal from "../modalcontrol/AddCardModal";
 import { Turbine } from "@/data/Fleetdata";
 import FilterModal from "../modalcontrol/FilterModal";
 
-
 const Dashboard = ({
   onCreateCard,
   counts,
@@ -22,7 +21,7 @@ const Dashboard = ({
     resolved: number;
   };
   search: string;
-  onSearchChange: ( text: string ) => void;
+  onSearchChange: (text: string) => void;
   statusArray: Turbine["status"][];
   statusToggle: (text: Turbine["status"]) => void;
   priorityArray: Turbine["priority"][];
@@ -35,16 +34,19 @@ const Dashboard = ({
           <div className="flex gap-4">
             <div>Log Book</div>
           </div>
+          {/* A signed in user's name will appear here instead of 'technician' */}
           Welcome, Technician
-          <div className="flex items-center gap-2">
-            Search:
-            <input
-              type="search"
-              placeholder="Search"
-              className="border-b text-center outline-none"
-              value={search}
-              onChange={(event) => onSearchChange(event.target.value)}
-            />
+          <div className="flex items-center ">
+            <label>
+              <span className="pr-2">Search:</span>
+              <input
+                type="search"
+                placeholder="Search"
+                className="border-b text-center outline-none focus:border-b-2 "
+                value={search}
+                onChange={(event) => onSearchChange(event.target.value)}
+              />
+            </label>
           </div>
         </div>
 
@@ -65,10 +67,10 @@ const Dashboard = ({
           <div className="flex flex-col items-center ">
             <div className="flex items-center gap-8 mr-10 ">
               <FilterModal
-              statusArray={statusArray}
-              statusToggle={statusToggle}
-              priorityArray={priorityArray}
-              priorityToggle={priorityToggle}
+                statusArray={statusArray}
+                statusToggle={statusToggle}
+                priorityArray={priorityArray}
+                priorityToggle={priorityToggle}
               />
               <AddCardModal onCreateCard={onCreateCard} />
             </div>
