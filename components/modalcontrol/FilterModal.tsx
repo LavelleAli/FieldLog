@@ -41,10 +41,12 @@ const FilterModal = ({
         <div className="relative right-8 top-4 flex justify-end">
           <button
             type="button"
-            aria-label="close"
+            aria-label="Close"
             onClick={modalTriggerClose}
-            className="w-4 h-4 rounded-full bg-red-500 hover:shadow-[0_0_10px] shadow-red-500 transition-all duration-300 ease-in-out"
-          ></button>
+            className="w-6 h-6 rounded-full flex items-center justify-center cursor-pointer group"
+          >
+            <span className="bg-red-500 rounded-full w-3 h-3 group-hover:shadow-[0_0_10px] group-hover:shadow-red-500 transition-all duration-300 ease-in-out "></span>
+          </button>
         </div>
         <form className="mx-auto w-1/2 h-1/2 mt-16 flex justify-center items-center p-2 gap-12 text-white text-sm">
           <div className="flex flex-col gap-2 font-semibold">

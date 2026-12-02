@@ -61,9 +61,11 @@ export const CreateCard = ({
           <button
             type="button"
             aria-label="Close"
-            className="absolute top-4 right-5 w-4 h-4 cursor-pointer rounded-full bg-red-500 hover:shadow-[0_0_10px] hover:shadow-red-500 transition-all duration-300"
+            className="absolute top-4 right-5 w-6 h-6 flex items-center justify-center cursor-pointer rounded-full group"
             onClick={closeDialog}
           >
+            <span className="bg-red-500 group-hover:shadow-[0_0_10px] group-hover:shadow-red-500 rounded-full w-3 h-3 transition-all duration-300 ease-in-out">
+            </span>
           </button>
 
           <div className="flex flex-col justify-center items-center mb-6">

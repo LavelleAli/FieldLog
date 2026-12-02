@@ -63,9 +63,11 @@ const EditCards = ({
           <button
             type="button"
             aria-label="Close"
-            className="absolute top-4 right-5 w-4 h-4 bg-red-500 rounded-full cursor-pointer hover:shadow-[0_0_10px] hover:shadow-red-500 transition-all duration-500"
+            className="absolute top-4 right-5 w-6 h-6 flex items-center justify-center rounded-full cursor-pointer group"
             onClick={closeDialog}
           >
+            <span className="w-3 h-3 bg-red-500 rounded-full group-hover:shadow-[0_0_10px] group-hover:shadow-red-500 transition-all duration-300 ease-in-out">
+            </span>
             
           </button>
 
