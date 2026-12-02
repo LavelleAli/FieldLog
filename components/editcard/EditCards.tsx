@@ -56,14 +56,14 @@ const EditCards = ({
       ref={dialogRef}
         onClose={onClose}
       aria-labelledby="edit-card-heading"
-      className="m-auto bg-fairwindblue/90 text-foreground rounded-xl p-6 border border-accent shadow-[0_0_4px] shadow-accent backdrop:bg-black/50"
+      className="m-auto bg-fairwindblue/90 text-white rounded-xl p-6 border border-accent shadow-[0_0_4px] shadow-accent backdrop:bg-black/50"
     >
       <div className="flex flex-col items-center">
         <form onSubmit={editFormModal} noValidate>
           <button
             type="button"
             aria-label="Close"
-            className="absolute top-4 right-5 w-6 h-6 flex items-center justify-center rounded-full cursor-pointer group"
+            className="absolute top-4 right-5 w-6 h-6 flex items-center justify-center rounded-full outline-none focus-visible:ring-2 cursor-pointer group"
             onClick={closeDialog}
           >
             <span className="w-3 h-3 bg-red-500 rounded-full group-hover:shadow-[0_0_10px] group-hover:shadow-red-500 transition-all duration-300 ease-in-out">
@@ -92,7 +92,7 @@ const EditCards = ({
                     defaultValue={cardEdit.title}
                     aria-describedby="titleError"
                     aria-invalid={inputInvalid === "title"}
-                    className="border-b text-center outline-none"
+                    className="border-b focus:border-b-2 text-center outline-none"
                     onChange={() => setInputInvalid("")}
                   />
                 </div>
@@ -116,7 +116,7 @@ const EditCards = ({
                 <div className="flex gap-2">
                   Equipment:
                   <input
-                    className="border-b text-center outline-none"
+                    className="border-b focus:border-b-2 text-center outline-none"
                     type="text"
                     id="equipment"
                     name="equipment"
@@ -154,7 +154,7 @@ const EditCards = ({
                       defaultValue={cardEdit.priority}
                       aria-describedby="priorityError"
                       aria-invalid={inputInvalid === "priority"}
-                      className="border-b text-center outline-none"
+                      className="border-b text-center outline-none focus-visible:ring-2"
                       onChange={() => setInputInvalid("")}
                     >
                       <option value="">Select priority</option>
@@ -187,7 +187,7 @@ const EditCards = ({
                       aria-describedby="typeError"
                       aria-invalid={inputInvalid === "type"}
                       defaultValue={cardEdit.type}
-                      className="border-b text-center outline-none"
+                      className="border-b text-center outline-none focus-visible:ring-2"
                       onChange={() => setInputInvalid("")}
                     >
                       <option value="">Select Type</option>
@@ -220,7 +220,7 @@ const EditCards = ({
                       aria-describedby="statusError"
                       aria-invalid={inputInvalid === "status"}
                       defaultValue={cardEdit.status}
-                      className="border-b text-center outline-none"
+                      className="border-b text-center outline-none focus-visible:ring-2"
                       onChange={() => setInputInvalid("")}
                     >
                       <option value="">Select status</option>
@@ -251,7 +251,7 @@ const EditCards = ({
                     name="notes"
                     id="notes"
                     maxLength={300}
-                    className="border rounded-md text-center outline-none w-full h-20"
+                    className="border rounded-md text-center outline-none focus-visible:ring-2 w-full h-20"
                     placeholder="Enter detail"
                     defaultValue={cardEdit.notes}
                   />
@@ -263,7 +263,7 @@ const EditCards = ({
           <div className="flex justify-center">
             <button
               type="submit"
-              className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500"
+              className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500 outline-none focus-visible:ring-2 "
             >
               Save Changes
             </button>

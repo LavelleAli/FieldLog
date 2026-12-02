@@ -54,14 +54,14 @@ export const CreateCard = ({
       ref={dialogRef}
       onClose={onClose}
       aria-labelledby="create-card-heading"
-      className="m-auto bg-fairwindblue/90 text-foreground rounded-xl p-6 border border-accent shadow-[0_0_8px] shadow-accent backdrop:bg-black/50"
+      className="m-auto bg-fairwindblue/90 text-white rounded-xl p-6 border border-accent shadow-[0_0_8px] shadow-accent backdrop:bg-black/50"
     >
       <div className="flex flex-col items-center">
         <form onSubmit={handleSubmit} noValidate>
           <button
             type="button"
             aria-label="Close"
-            className="absolute top-4 right-5 w-6 h-6 flex items-center justify-center cursor-pointer rounded-full group"
+            className="absolute top-4 right-5 w-6 h-6 flex items-center justify-center cursor-pointer rounded-full outline-none focus-visible:ring-2 group"
             onClick={closeDialog}
           >
             <span className="bg-red-500 group-hover:shadow-[0_0_10px] group-hover:shadow-red-500 rounded-full w-3 h-3 transition-all duration-300 ease-in-out">
@@ -78,10 +78,10 @@ export const CreateCard = ({
           <div className="flex flex-col items-start gap-12">
             <div className="flex flex-col items-center gap-2">
               <label htmlFor="title">
-                <div className="flex gap-2">
+                <div className="flex gap-2 ">
                   Title:
                   <input
-                    className="border-b text-center outline-none"
+                    className="border-b focus:border-b-2 text-center outline-none"
                     type="text"
                     id="title"
                     name="title"
@@ -112,7 +112,7 @@ export const CreateCard = ({
                 <div className="flex gap-2">
                   Equipment:
                   <input
-                    className="border-b text-center outline-none"
+                    className="border-b focus:border-b-2 text-center outline-none "
                     type="text"
                     id="equipment"
                     name="equipment"
@@ -150,7 +150,7 @@ export const CreateCard = ({
                       aria-describedby="priorityAlert"
                       aria-invalid={inputInvalid === "priority"}
                       defaultValue=""
-                      className="border-b text-center outline-none"
+                      className="border-b text-center outline-none focus-visible:ring-2"
                       onChange={() => setInputInvalid("")}
                     >
                       <option value="">Select priority</option>
@@ -184,7 +184,7 @@ export const CreateCard = ({
                       aria-describedby="typeAlert"
                       aria-invalid={inputInvalid === "type"}
                       defaultValue=""
-                      className="border-b text-center outline-none"
+                      className="border-b text-center outline-none focus-visible:ring-2"
                       onChange={() => setInputInvalid("")}
                     >
                       <option value="">Select Type</option>
@@ -218,7 +218,7 @@ export const CreateCard = ({
                       aria-describedby="statusAlert"
                       aria-invalid={inputInvalid === "status"}
                       defaultValue=""
-                      className="border-b text-center outline-none"
+                      className="border-b text-center outline-none focus-visible:ring-2"
                       onChange={() => setInputInvalid("")}
                     >
                       <option value="">Select status</option>
@@ -250,7 +250,7 @@ export const CreateCard = ({
                     name="notes"
                     id="notes"
                     maxLength={300}
-                    className="border rounded-md text-center outline-none w-full h-20"
+                    className="border rounded-md focus-visible:ring-2  text-center outline-none w-full h-20"
                     placeholder="Enter detail"
                   />
                 </div>
@@ -262,7 +262,7 @@ export const CreateCard = ({
             <button
               type="submit"
               aria-label="Submit"
-              className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500"
+              className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500 outline-none focus-visible:ring-2"
             >
               Submit
             </button>

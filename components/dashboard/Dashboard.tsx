@@ -42,7 +42,7 @@ const Dashboard = ({
               <input
                 type="search"
                 placeholder="Search"
-                className="border-b text-center"
+                className="border-b text-center outline-none focus:border-b-2 "
                 value={search}
                 onChange={(event) => onSearchChange(event.target.value)}
               />
