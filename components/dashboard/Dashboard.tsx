@@ -35,7 +35,7 @@ const Dashboard = ({
             <div>Log Book</div>
           </div>
           {/* A signed in user's name will appear here instead of 'technician' */}
-          Welcome, Technician
+          <h1>Welcome, Technician <span className="sr-only">- Issue board</span></h1>
           <div className="flex items-center ">
             <label>
               <span className="pr-2">Search:</span>
