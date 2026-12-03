@@ -59,3 +59,14 @@ test("Displays cards that match search query while retaining card count displaye
  expect(screen.getByText("Resolved: 1")).toBeInTheDocument();
  
 });
+
+test("Checks that the homepage has a title that screenreaders can see", () => {
+  // Arrange:
+  render(<IssueBoard />);
+  
+  // Assert:
+  const title = screen.getByRole("heading", {name: "Welcome, Technician - Issue board", level: 1 });
+
+  // Assert:
+  expect(title).toBeInTheDocument();
+});
