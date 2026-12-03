@@ -75,13 +75,13 @@ export const CreateCard = ({
             <div className="mx-auto border-b w-18"></div>
           </div>
 
-          <div className="flex flex-col items-start gap-12">
+          <div className="flex flex-col items-start gap-6 sm:gap-12">
             <div className="flex flex-col items-center gap-2">
               <label htmlFor="title">
                 <div className="flex gap-2 ">
                   Title:
                   <input
-                    className="border-b focus:border-b-2 text-center outline-none"
+                    className="min-w-0 border-b focus:border-b-2 text-center outline-none"
                     type="text"
                     id="title"
                     name="title"
@@ -112,7 +112,7 @@ export const CreateCard = ({
                 <div className="flex gap-2">
                   Equipment:
                   <input
-                    className="border-b focus:border-b-2 text-center outline-none "
+                    className="min-w-0 border-b focus:border-b-2 text-center outline-none "
                     type="text"
                     id="equipment"
                     name="equipment"
@@ -262,7 +262,7 @@ export const CreateCard = ({
             <button
               type="submit"
               aria-label="Submit"
-              className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500 outline-none focus-visible:ring-2"
+              className="mx-auto w-1/2 sm:w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500 outline-none focus-visible:ring-2"
             >
               Submit
             </button>

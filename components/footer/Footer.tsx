@@ -1,4 +1,4 @@
-import React from "react";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faXTwitter,
@@ -8,9 +8,9 @@ import {
 
 const Footer = () => {
   return (
-    <div className="flex justify-center gap-20 pl-8 pr-8 text-fairwindblue cursor-no-drop">
+    <div className="flex flex-col items-center gap-8 px-4 py-8 text-fairwindblue cursor-no-drop md:flex-row md:items-start md:justify-center md:gap-20 md:px-8">
       <div className="text-lg text-accent">© Lavelle Ali 2026</div>
-      <div className="grid lg:grid-cols-3 gap-8 text-left">
+      <div className="grid gap-8 text-left sm:grid-cols-2">
         <div>
           <div className="text-xl font-bold">Contact</div>
           <div className="w-20 border border-accent mb-2"></div>

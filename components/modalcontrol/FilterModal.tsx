@@ -36,9 +36,9 @@ const FilterModal = ({
 
       <dialog
         ref={dialogRef}
-        className={`absolute top-75 left-1/4 w-1/2 h-1/3 rounded-md bg-black/70 border border-fairwindblue/80 `}
+        className="m-auto w-[calc(100%-2rem)] max-w-xl rounded-md bg-black/70 border border-accent/80 backdrop:bg-black/50"
       >
-        <div className="relative right-8 top-4 flex justify-end">
+        <div className="flex justify-end p-3">
           <button
             type="button"
             aria-label="Close"
@@ -48,12 +48,12 @@ const FilterModal = ({
             <span className="bg-red-500 rounded-full w-3 h-3 group-hover:shadow-[0_0_10px] group-hover:shadow-red-500 transition-all duration-300 ease-in-out "></span>
           </button>
         </div>
-        <form className="mx-auto w-1/2 h-1/2 mt-16 flex justify-center items-center p-2 gap-12 text-white text-sm">
+        <form className="flex flex-wrap justify-center items-start gap-8 px-6 pb-8 text-white text-sm sm:gap-12">
           <div className="flex flex-col gap-2 font-semibold">
             Status
             <div className="w-6 border-b ml-2 -mt-2 "></div>
             <div className="flex flex-col ">
-              <label htmlFor="open">
+              <label htmlFor="open" className="flex items-center gap-2">
                 Open:
                 <input
                   type="checkbox"
@@ -66,7 +66,7 @@ const FilterModal = ({
               </label>
             </div>
             <div>
-              <label htmlFor="in-progress">
+              <label htmlFor="in-progress" className="flex items-center gap-2">
                 In Progress:
                 <input
                   type="checkbox"
@@ -79,7 +79,7 @@ const FilterModal = ({
               </label>
             </div>
             <div>
-              <label htmlFor="resolved">
+              <label htmlFor="resolved" className="flex items-center gap-2">
                 Resolved:
                 <input
                   type="checkbox"
@@ -96,7 +96,7 @@ const FilterModal = ({
             Priority
             <div className="w-6 border-b ml-2 -mt-2 "></div>
             <div className="flex flex-col ">
-              <label htmlFor="low">
+              <label htmlFor="low" className="flex items-center gap-2">
                 Low:
                 <input
                   type="checkbox"
@@ -109,7 +109,7 @@ const FilterModal = ({
               </label>
             </div>
             <div>
-              <label htmlFor="medium">
+              <label htmlFor="medium" className="flex items-center gap-2">
                 Medium:
                 <input
                   type="checkbox"
@@ -122,7 +122,7 @@ const FilterModal = ({
               </label>
             </div>
             <div>
-              <label htmlFor="high">
+              <label htmlFor="high" className="flex items-center gap-2">
                 High:
                 <input
                   type="checkbox"
@@ -135,7 +135,7 @@ const FilterModal = ({
               </label>
             </div>
           </div>
-          <div className=" relative -top-6 left-2 flex flex-col gap-2 font-semibold">
+          <div className="flex flex-col gap-2 font-semibold">
             Date
             <div className="w-6 border-b ml-1 -mt-2 "></div>
             <div className="flex flex-col ">

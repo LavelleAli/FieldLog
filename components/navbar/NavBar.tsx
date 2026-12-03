@@ -6,10 +6,10 @@ import { faCircleUser, faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 const NavBar = () => {
   return (
-    <div className="flex items-center justify-between pl-20 pr-20 mt-10">
+    <div className="mx-auto mt-4 flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 px-4 sm:mt-10">
       <div className="">
         <Link href={"/"}>
-          <div className="flex items-center gap-2 p-4 cursor-pointer">
+          <div className="flex items-center gap-2 py-4 cursor-pointer">
             <Image
               src="/field-log-icons/field-log-icon-32.png"
               alt="FieldLog Logo"
@@ -20,7 +20,7 @@ const NavBar = () => {
           </div>
         </Link>
       </div>
-      <div className="flex items-center gap-8">
+      <div className="flex items-center gap-4 sm:gap-8">
         <Link href={"/account"}>
           <div className="flex items-center gap-2">
             <FontAwesomeIcon

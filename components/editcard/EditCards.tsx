@@ -78,7 +78,7 @@ const EditCards = ({
             <span className="border-b w-16 "></span>
           </div>
 
-          <div className="flex flex-col items-start gap-12">
+          <div className="flex flex-col items-start gap-6 sm:gap-12">
             <div className="flex flex-col items-center gap-2">
               <label htmlFor="title">
                 <div className="flex gap-2">
@@ -92,7 +92,7 @@ const EditCards = ({
                     defaultValue={cardEdit.title}
                     aria-describedby="titleError"
                     aria-invalid={inputInvalid === "title"}
-                    className="border-b focus:border-b-2 text-center outline-none"
+                    className="min-w-0 border-b focus:border-b-2 text-center outline-none"
                     onChange={() => setInputInvalid("")}
                   />
                 </div>
@@ -116,7 +116,7 @@ const EditCards = ({
                 <div className="flex gap-2">
                   Equipment:
                   <input
-                    className="border-b focus:border-b-2 text-center outline-none"
+                    className="min-w-0 border-b focus:border-b-2 text-center outline-none"
                     type="text"
                     id="equipment"
                     name="equipment"
@@ -263,7 +263,7 @@ const EditCards = ({
           <div className="flex justify-center">
             <button
               type="submit"
-              className="mx-auto w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500 outline-none focus-visible:ring-2 "
+              className="mx-auto w-1/2 sm:w-1/4 p-2 border rounded-md mt-4 hover:bg-white hover:text-fairwindblue transition-colors duration-500 outline-none focus-visible:ring-2 "
             >
               Save Changes
             </button>
