@@ -5,7 +5,7 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 const Account = () => {
   return (
-    <div className="mx-auto flex flex-col items-center  gap-4 border p-4 w-100">
+    <div className="mx-auto flex w-[calc(100%-2rem)] max-w-100 flex-col items-center gap-4 border p-4">
       <Link href={"/"}>
         <div className="flex items-center gap-2">
           <FontAwesomeIcon
