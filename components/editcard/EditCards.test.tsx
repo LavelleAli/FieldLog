@@ -65,6 +65,6 @@ test("User saves edited card with empty title and error message appears", async 
   // Assert:
   expect(screen.getByRole("alert")).toBeInTheDocument();
   expect(titleBox).toHaveAccessibleDescription(
-    "Enter a turbine number, Example: WT-037",
+    "Error: Enter a turbine number, Example: WT-037",
   );
 });

@@ -61,6 +61,6 @@ test("Renders error when user clicks submit with empty form fields", async () =>
   // Assert:
   expect(screen.getByRole("alert")).toBeInTheDocument();
   expect(screen.getByLabelText("Title:")).toHaveAccessibleDescription(
-    "Enter a turbine number, Example: WT-037",
+    "Error: Enter a turbine number, Example: WT-037",
   );
 });
