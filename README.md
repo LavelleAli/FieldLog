@@ -47,7 +47,7 @@ The three user stories are on the About page: `/about` in the app, or [app/about
 
 **Accessibility**
 
-- Every form field has a label, including the search box and the Filter panel's date input
+- Every form field has a label, including the search box
 - Validation errors are linked to their fields with `aria-describedby` and announced by screen readers with `role="alert"`; each message starts with "Error:" so it doesn't rely on colour
 - Visible focus on every control, and the whole app can be used with the keyboard alone
 - Text contrast meets WCAG AA (4.5:1) in light and dark mode
@@ -66,7 +66,7 @@ The three user stories are on the About page: `/about` in the app, or [app/about
 - Log Book page
 - A fuller About page
 - Sorting options: created date, updated date, ID, title, type and status
-- Filtering by date (the date input in the Filter panel isn't connected yet)
+- Filtering by date
 - Animations and styling
 - Backend
 
@@ -158,7 +158,7 @@ Each issue follows the `Turbine` interface in [data/Fleetdata.ts](data/Fleetdata
 
 - **Data lives in one browser only.** Issues are saved with localStorage, so they don't sync between devices or people, and clearing browser data resets the board to the seed issues.
 - **No accounts yet.** The Account page and the "Welcome, Technician" greeting are placeholders, and there is no sign-in.
-- **The date filter isn't connected.** The Filter panel's date input doesn't filter the board yet.
+- **No date filter yet.** The Filter panel filters by status and priority only.
 - **Issues can't be deleted.**
 - **The layout shifts on first load.** The board loads in the browser only (`dynamic(..., { ssr: false })`) because it reads localStorage, so the footer jumps down when the cards appear. Lighthouse measures a Cumulative Layout Shift of about 0.27, which keeps the mobile Performance score at 85.
 
@@ -166,7 +166,7 @@ Each issue follows the `Turbine` interface in [data/Fleetdata.ts](data/Fleetdata
 
 - A backend and database, so issues are shared across devices and crews, with sign-in for technicians and supervisors
 - Reserve the board's space while it loads, using `dynamic`'s `loading` option, to remove the layout shift
-- Connect the date filter and add the planned sorting options
+- Add date filtering and the planned sorting options
 - Build the Log Book page
 - A full styling pass
 

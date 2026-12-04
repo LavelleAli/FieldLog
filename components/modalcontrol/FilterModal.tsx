@@ -133,13 +133,6 @@ const FilterModal = ({
               </label>
             </div>
           </div>
-          <div className="flex flex-col gap-2 font-semibold">
-            <label htmlFor="dateChoice">Date:</label>
-            <div className="w-6 border-b ml-1 -mt-2 "></div>
-            <div className="flex flex-col ">
-              <input type="date" name="month" id="dateChoice" />
-            </div>
-          </div>
         </form>
       </dialog>
     </>
