@@ -101,11 +101,11 @@ const EditCards = ({
               {inputInvalid === "title" && (
                 <FadeIn>
                   <p 
-                  className="fade ml-2 text-sm font-semibold text-red-400 "
+                  className="fade ml-2 text-sm font-semibold text-yellow-300 "
                   id="titleError"
                   role="alert"
                   >
-                    Enter a turbine number, Example: WT-037
+                    Error: Enter a turbine number, Example: WT-037
                   </p>
                 </FadeIn>
               )}
@@ -132,11 +132,11 @@ const EditCards = ({
               </label>
               {inputInvalid === "equipment" && (
                 <FadeIn>
-                  <p className="fade ml-2 text-sm font-semibold text-red-400 "
+                  <p className="fade ml-2 text-sm font-semibold text-yellow-300 "
                   id="equipmentError"
                   role="alert"
                   >
-                    Enter brief issue detail, Example: Loose bolts on blade 3
+                    Error: Enter brief issue detail, Example: Loose bolts on blade 3
                   </p>
                 </FadeIn>
               )}
@@ -166,11 +166,11 @@ const EditCards = ({
                 </label>
                 {inputInvalid === "priority" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 "
+                    <p className="fade mt-2 text-sm font-semibold text-yellow-300 "
                     id="priorityError"
                     role="alert"
                     >
-                      Please select a priority
+                      Error: Please select a priority
                     </p>
                   </FadeIn>
                 )}
@@ -199,11 +199,11 @@ const EditCards = ({
                 </label>
                 {inputInvalid === "type" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 "
+                    <p className="fade mt-2 text-sm font-semibold text-yellow-300 "
                     id="typeError"
                     role="alert"
                     >
-                      Please select a type
+                      Error: Please select a type
                     </p>
                   </FadeIn>
                 )}
@@ -232,11 +232,11 @@ const EditCards = ({
                 </label>
                 {inputInvalid === "status" && (
                   <FadeIn>
-                    <p className="fade mt-2 text-sm font-semibold text-red-400 "
+                    <p className="fade mt-2 text-sm font-semibold text-yellow-300 "
                     id="statusError"
                     role="alert"
                     >
-                      Please select a status
+                      Error: Please select a status
                     </p>
                   </FadeIn>
                 )}

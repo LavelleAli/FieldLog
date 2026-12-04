@@ -97,11 +97,11 @@ export const CreateCard = ({
               {inputInvalid === "title" && (
                 <FadeIn>
                   <p 
-                    className="fade ml-2 text-sm font-semibold text-red-400 "
+                    className="fade ml-2 text-sm font-semibold text-yellow-300"
                     id="titleAlert"
                     role="alert"
                     >
-                    Enter a turbine number, Example: WT-037
+                    Error: Enter a turbine number, Example: WT-037
                   </p>
                 </FadeIn>
               )}
@@ -128,11 +128,11 @@ export const CreateCard = ({
               {inputInvalid === "equipment" && (
                 <FadeIn>
                   <p 
-                    className="fade ml-2 text-sm font-semibold text-red-400 "
+                    className="fade ml-2 text-sm font-semibold text-yellow-300 "
                     id="equipmentAlert"
                     role="alert"
                     >
-                    Enter brief issue detail, Example: Loose bolts on blade 3
+                    Error: Enter brief issue detail, Example: Loose bolts on blade 3
                   </p>
                 </FadeIn>
               )}
@@ -163,11 +163,11 @@ export const CreateCard = ({
                 {inputInvalid === "priority" && (
                   <FadeIn>
                     <p 
-                    className="fade mt-2 text-sm font-semibold text-red-400 "
+                    className="fade mt-2 text-sm font-semibold text-yellow-300 "
                     id="priorityAlert"
                     role="alert"
                     >
-                      Please select a priority
+                     Error: Please select a priority
                     </p>
                   </FadeIn>
                 )}
@@ -197,11 +197,11 @@ export const CreateCard = ({
                 {inputInvalid === "type" && (
                   <FadeIn>
                     <p 
-                    className="fade mt-2 text-sm font-semibold text-red-400 "
+                    className="fade mt-2 text-sm font-semibold text-yellow-300 "
                     id="typeAlert"
                     role="alert"
                     >
-                      Please select a type
+                     Error: Please select a type
                     </p>
                   </FadeIn>
                 )}
@@ -231,11 +231,11 @@ export const CreateCard = ({
                 {inputInvalid === "status" && (
                   <FadeIn>
                     <p 
-                    className="fade mt-2 text-sm font-semibold text-red-400 "
+                    className="fade mt-2 text-sm font-semibold text-yellow-300 "
                     id="statusAlert"
                     role="alert"
                     >
-                      Please select a status
+                      Error: Please select a status
                     </p>
                   </FadeIn>
                 )}
