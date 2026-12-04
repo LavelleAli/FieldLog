@@ -11,10 +11,8 @@ const FilterModal = ({
   statusArray: Turbine["status"][];
   statusToggle: (text: Turbine["status"]) => void;
   priorityArray: Turbine["priority"][];
-  priorityToggle: (text: Turbine["priority"])=> void;
+  priorityToggle: (text: Turbine["priority"]) => void;
 }) => {
-
-
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   function modalTrigger() {
@@ -50,7 +48,7 @@ const FilterModal = ({
         </div>
         <form className="flex flex-wrap justify-center items-start gap-8 px-6 pb-8 text-white text-sm sm:gap-12">
           <div className="flex flex-col gap-2 font-semibold">
-            Status
+            Status:
             <div className="w-6 border-b ml-2 -mt-2 "></div>
             <div className="flex flex-col ">
               <label htmlFor="open" className="flex items-center gap-2">
@@ -93,7 +91,7 @@ const FilterModal = ({
             </div>
           </div>
           <div className="flex flex-col gap-2 font-semibold">
-            Priority
+            Priority:
             <div className="w-6 border-b ml-2 -mt-2 "></div>
             <div className="flex flex-col ">
               <label htmlFor="low" className="flex items-center gap-2">
@@ -136,12 +134,10 @@ const FilterModal = ({
             </div>
           </div>
           <div className="flex flex-col gap-2 font-semibold">
-            Date
+            <label htmlFor="dateChoice">Date:</label>
             <div className="w-6 border-b ml-1 -mt-2 "></div>
             <div className="flex flex-col ">
-              <label htmlFor="month">
-                <input type="date" name="month" />
-              </label>
+              <input type="date" name="month" id="dateChoice" />
             </div>
           </div>
         </form>
