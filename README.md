@@ -4,6 +4,10 @@
 
 **Live site:** [field-log-ivory.vercel.app](https://field-log-ivory.vercel.app)
 
+**Demo video:** [Walkthrough on YouTube](https://youtu.be/o3uY04PJ2RY)
+
+[![FieldLog demo video: click to watch on YouTube](https://img.youtube.com/vi/o3uY04PJ2RY/hqdefault.jpg)](https://youtu.be/o3uY04PJ2RY)
+
 FieldLog is an equipment-issue tracker for wind turbine maintenance crews. Technicians log issues with a priority, supervisors see what is open, in progress and resolved, and every status change and note is recorded so the next shift knows where things stand.
 
 ## Screenshots
