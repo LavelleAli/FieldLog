@@ -1,17 +1,19 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AssessmentCards from "@/components/assessmentCards/AssessmentCards";
-import fieldData, { Turbine } from "@/data/Fleetdata";
+import { Turbine } from "@/data/Fleetdata";
 import Dashboard from "@/components/dashboard/Dashboard";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { loadCards, saveCards } from "@/data/CardStorage";
+import { saveCards } from "@/data/CardStorage";
+import { fetchIssues } from "@/data/IssuesApi";
 
 const IssueBoard = () => {
-
   // ========== Variable Dictionary ============
   const [addCards, setAddCards] = useState(8);
-  const [cards, setCards] = useState<Turbine[]>(() => loadCards() ?? fieldData);
+  const [cards, setCards] = useState<Turbine[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState("");
   const userText = search.trim().toLowerCase();
   const [statusSelect, setStatusSelect] = useState<Turbine["status"][]>([]);
@@ -31,11 +33,11 @@ const IssueBoard = () => {
     inProgress: cards.filter((card) => card.status === "in progress").length,
     resolved: cards.filter((card) => card.status === "resolved").length,
   };
-// ========== End Variable Dictionary ============
+  // ========== End Variable Dictionary ============
 
-// ============ Function List ==========
+  // ============ Function List ==========
 
-// -------- Render Cards ---------
+  // -------- Render Cards ---------
   function turbineData() {
     const sortedResults = [...showResults];
     return sortedResults
@@ -53,16 +55,31 @@ const IssueBoard = () => {
           onEditCard={editedCards}
         />
       ));
-  };
+  }
 
   function addCard(card: Turbine) {
     const next = [card, ...cards];
     setCards(next);
     saveCards(next);
-  };
-// -------- End Render Cards ---------
+  }
 
-// ------- Edit Cards ----------
+  useEffect(() => {
+    async function load() {
+      try {
+        const issues = await fetchIssues();
+        setCards(issues);
+      } catch (err) {
+        console.error("error fetching issues data", err);
+        setLoadError(true);
+      }
+      setLoading(false);
+    }
+    load();
+  }, []);
+
+  // -------- End Render Cards ---------
+
+  // ------- Edit Cards ----------
   function editedCards(edit: Turbine) {
     const now = new Date().toISOString();
     const userEditsCard = cards.map((card) =>
@@ -70,7 +87,7 @@ const IssueBoard = () => {
     );
     setCards(userEditsCard);
     saveCards(userEditsCard);
-  };
+  }
 
   function updateCardStatus(id: string, status: Turbine["status"]) {
     const now = new Date().toISOString();
@@ -79,17 +96,18 @@ const IssueBoard = () => {
     );
     setCards(userCardSelected);
     saveCards(userCardSelected);
-  };
-// ------- End Edit Cards ----------
+  }
 
-// ----------Filter Cards ----------
+  // ------- End Edit Cards ----------
+
+  // ----------Filter Cards ----------
   function statusFilter(status: Turbine["status"]) {
     setStatusSelect(
       statusSelect.includes(status)
         ? statusSelect.filter((checkBox) => checkBox !== status)
         : [status, ...statusSelect],
     );
-  };
+  }
 
   function priorityFilter(priority: Turbine["priority"]) {
     setPrioritySelect(
@@ -97,18 +115,17 @@ const IssueBoard = () => {
         ? prioritySelect.filter((priorityBox) => priorityBox !== priority)
         : [priority, ...prioritySelect],
     );
-  };
+  }
 
   function clearFilters() {
     setStatusSelect([]);
     setPrioritySelect([]);
-    setSearch("");  
-  };
+    setSearch("");
+  }
 
-// ----------Filter Cards ----------
+  // ----------Filter Cards ----------
 
-
-// ============ End Function List ==========
+  // ============ End Function List ==========
 
   useGSAP(() => {
     gsap.from(".cardsAdded", {
@@ -134,7 +151,15 @@ const IssueBoard = () => {
           priorityToggle={priorityFilter}
         />
 
-        {cards.length === 0 ? (
+        {loading ? (
+          <div role="status">
+            <p>One moment while Issues loads</p>
+          </div>
+        ) : loadError ? (
+          <div role="alert">
+            <p> Couldn&apos;t load your issues. Check your connection and refresh the page.</p>
+          </div>
+        ) : cards.length === 0 ? (
           <div role="status">
             <p>
               User has no issues listed. Click Add Card+ to create new issue
@@ -142,14 +167,17 @@ const IssueBoard = () => {
             </p>
           </div>
         ) : showResults.length === 0 ? (
-          <div role="status" className="flex flex-col items-center text-center gap-4">
+          <div
+            role="status"
+            className="flex flex-col items-center text-center gap-4"
+          >
             <p>
               No items match your search. <br /> Try clearing your filters
             </p>
             <button
-            type="button"
-            className="border rounded-md p-2 hover:border-accent hover:bg-fairwindblue transition-colors duration-500 cursor-pointer"
-            onClick={clearFilters}
+              type="button"
+              className="border rounded-md p-2 hover:border-accent hover:bg-fairwindblue transition-colors duration-500 cursor-pointer"
+              onClick={clearFilters}
             >
               Clear Filters
             </button>

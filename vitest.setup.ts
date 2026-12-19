@@ -1,6 +1,17 @@
 import "@testing-library/jest-dom/vitest";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
+import { fetchIssues } from "@/data/IssuesApi";
+
+// Tests never call the real API. vi.mock swaps fetchIssues for a stand-in
+// (vi.fn) in every test file, so no test needs the backend running.
+// By default it hands back an empty list; a test that needs cards sets its own:
+//   vi.mocked(fetchIssues).mockResolvedValue([openCard]);
+vi.mock("@/data/IssuesApi", () => ({ fetchIssues: vi.fn() }));
+
+beforeEach(() => {
+    vi.mocked(fetchIssues).mockResolvedValue([]);
+});
 
 // jsdom (the pretend browser the tests run in) doesn't support
 // <dialog>.showModal() or .close() yet, so we add simple versions.

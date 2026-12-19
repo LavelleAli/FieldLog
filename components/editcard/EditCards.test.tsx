@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { saveCards } from "@/data/CardStorage";
+import { fetchIssues } from "@/data/IssuesApi";
 import { Turbine } from "@/data/Fleetdata";
 import IssueBoard from "@/components/issueboard/IssueBoard";
 
@@ -18,9 +18,10 @@ const openCard: Turbine = {
 };
 
 test("Edits a card and shows the new title in place of the old one", async () => {
-  // Arrange: one card on the board
-  saveCards([openCard]);
+  // Arrange: the "API" returns one card, and we wait for it to load
+  vi.mocked(fetchIssues).mockResolvedValue([openCard]);
   render(<IssueBoard />);
+  await screen.findByRole("heading", { name: openCard.title });
   const user = userEvent.setup();
 
   // Act: click the card's edit button to open the Edit Card form
@@ -47,8 +48,9 @@ test("Edits a card and shows the new title in place of the old one", async () =>
 
 test("User saves edited card with empty title and error message appears", async () => {
   // Arrange:
-  saveCards([openCard]);
+  vi.mocked(fetchIssues).mockResolvedValue([openCard]);
   render(<IssueBoard />);
+  await screen.findByRole("heading", { name: openCard.title });
   const user = userEvent.setup();
 
   // Act:
