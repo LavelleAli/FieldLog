@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { getByRole, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { saveCards } from "@/data/CardStorage";
+import { fetchIssues } from "@/data/IssuesApi";
 import { Turbine } from "@/data/Fleetdata";
 import IssueBoard from "@/components/issueboard/IssueBoard";
 
@@ -21,9 +21,10 @@ const openCard: Turbine = {
 };
 
 test("Creates a new card and adds it to the dashboard counts", async () => {
-  // Arrange: start with one open card on the board
-  saveCards([openCard]);
+  // Arrange: the "API" returns one open card, and we wait for it to load
+  vi.mocked(fetchIssues).mockResolvedValue([openCard]);
   render(<IssueBoard />);
+  await screen.findByRole("heading", { name: openCard.title });
   const user = userEvent.setup();
 
   // Act: open the Create Card form
@@ -50,8 +51,9 @@ test("Creates a new card and adds it to the dashboard counts", async () => {
 
 test("Renders error when user clicks submit with empty form fields", async () => {
   // Arrange:
-  saveCards([openCard]);
+  vi.mocked(fetchIssues).mockResolvedValue([openCard]);
   render(<IssueBoard />);
+  await screen.findByRole("heading", { name: openCard.title });
   const user = userEvent.setup();
   
   // Act:
