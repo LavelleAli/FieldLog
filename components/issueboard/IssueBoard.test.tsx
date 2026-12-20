@@ -1,9 +1,10 @@
 import { expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { fetchIssues } from "@/data/IssuesApi";
-import { Turbine } from "@/data/Fleetdata";
+import fieldData, { Turbine } from "@/data/Fleetdata";
 import userEvent from "@testing-library/user-event";
 import IssueBoard from "./IssueBoard";
+
 
 // fetchIssues is a stand-in here (see vitest.setup.ts). Each test says what
 // the "API" returns, and uses findBy... to wait for the board to finish loading.
@@ -39,12 +40,13 @@ test("shows a loading message until the issues arrive", async () => {
   expect(screen.queryByText("One moment while Issues loads")).not.toBeInTheDocument();
 });
 
-test("shows an error message when the issues can't be loaded", async () => {
+test("shows test cards and an error message when the issues can't be loaded", async () => {
   vi.mocked(fetchIssues).mockRejectedValue(new Error("Server is down"));
-  vi.spyOn(console, "log").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   render(<IssueBoard />);
 
   expect(await screen.findByRole("alert")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: fieldData[1].title, })).toBeInTheDocument();
   expect(screen.queryByText("One moment while Issues loads")).not.toBeInTheDocument();
 });
 

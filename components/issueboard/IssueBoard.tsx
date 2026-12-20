@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import AssessmentCards from "@/components/assessmentCards/AssessmentCards";
-import { Turbine } from "@/data/Fleetdata";
+import fieldData, { Turbine } from "@/data/Fleetdata";
 import Dashboard from "@/components/dashboard/Dashboard";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -10,6 +10,7 @@ import { fetchIssues } from "@/data/IssuesApi";
 
 const IssueBoard = () => {
   // ========== Variable Dictionary ============
+
   const [addCards, setAddCards] = useState(8);
   const [cards, setCards] = useState<Turbine[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,8 +70,12 @@ const IssueBoard = () => {
         const issues = await fetchIssues();
         setCards(issues);
       } catch (err) {
-        console.error("error fetching issues data", err);
+        console.error(
+          "Server connection error, Showing Sample cards. Please resolve server connection and try again",
+          err,
+        );
         setLoadError(true);
+        setCards(fieldData);
       }
       setLoading(false);
     }
@@ -151,13 +156,15 @@ const IssueBoard = () => {
           priorityToggle={priorityFilter}
         />
 
+        {loadError && (
+          <div role="alert" className="font-semibold text-2xl text-red-500 mb-4">
+            <p>Server connection error. Now displaying Sample cards.</p>
+          </div>
+        )}
+
         {loading ? (
           <div role="status">
             <p>One moment while Issues loads</p>
-          </div>
-        ) : loadError ? (
-          <div role="alert">
-            <p> Couldn&apos;t load your issues. Check your connection and refresh the page.</p>
           </div>
         ) : cards.length === 0 ? (
           <div role="status">
